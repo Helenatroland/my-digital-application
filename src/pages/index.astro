@@ -1,15 +1,177 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import Button from '../components/Button.astro';
-import Link from '../components/Link.astro';
+import Heading from '../components/Heading.astro';
+import Text from '../components/Text.astro'; 
 import { Image } from 'astro:assets';
-import thumbsup from "../assets/images/thumbsup.png";
+import portrait from '../assets/images/portrait_1.png';
+import selfie from '../assets/images/selfie.png';
+import me_1 from '../assets/images/me_1.png';
+import me_2 from '../assets/images/me_2.png';
 ---
-<MainLayout title="Titel">
-	<article>
-		<h1>Index overskrift</h1>
-		<Button>Klik!</Button>
-		<p>Link til <Link href="https://www.kea.dk" target="_blank">En anden side</Link></p>
-		<Image src={thumbsup} alt=""></Image>
-	</article>
+<MainLayout title="Digital Application">
+
+<!-- HERO SECTION -->
+<section class="flex flex-col justify-center items-center w-full min-h-[70vh] text-center bg-[var(--color-secondary-900)] px-6 sm:px-8 md:px-20">
+  <Heading 
+    htmlheading="h1" 
+    size="large" 
+    font="overskrift" 
+    stylingclasses="text-white text-blink text-[4rem] sm:text-[5rem] md:text-[6rem] lg:text-[7rem]"
+  >
+    HELENA <br /> MØLLER <br /> TROLAND
+  </Heading>
+</section>
+
+<!-- PORTRAIT SECTION -->
+<section class="relative flex flex-col items-center py-24 sm:py-28 md:py-32 px-6 sm:px-8 md:px-20">
+  <!-- Background stripes -->
+  <div class="absolute inset-0 flex flex-col justify-center space-y-2 sm:space-y-3">
+    {Array(21).fill(0).map((_, i) => (
+      <div class={`hidden sm:block w-full h-1 ${i % 2 === 0 ? 'bg-[var(--color-accent-900)]' : 'bg-[var(--color-accent-900)]'}`}></div>
+    ))}
+    {Array(15).fill(0).map((_, i) => (
+      <div class={`block sm:hidden w-full h-1 ${i % 2 === 0 ? 'bg-[var(--color-accent-900)]' : 'bg-[var(--color-accent-900)]'}`}></div>
+    ))}
+  </div>
+
+  <Image src={portrait} alt="Portrait" class="relative z-10 w-72 sm:w-96 md:w-[32rem] mt-6 sm:mt-0" />
+<div class="mt-6 text-center">
+<Heading 
+  htmlheading="h1" 
+  size="large" 
+  font="overskrift" 
+  stylingclasses="font-bold text-[var(--color-secondary-900)]"
+>
+  Digital Designer
+</Heading>
+
+</div>
+
+</section>
+
+<!-- SEPARATOR -->
+<div class="h-1 w-full bg-[var(--color-secondary-900)] my-10"></div>
+
+<!-- ABOUT + RESUME -->
+<section class="py-12 px-6 sm:px-8 md:px-20 grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="p-8 bg-[var(--color-secondary-900)] border-2 border-[var(--color-secondary-900)] text-[var(--color-primary-900)]">
+    <h3 class="font-underoverskrift text-xl md:text-2xl text-center mb-4">About Me</h3>
+    <Text>
+      My name is Helena, I am 23 years old, and I live in Vesterbro, Copenhagen. <br> I am currently in my third semester as a Multimedia Design student at EK. <br> Alongside my studies, I work at Norr, a large clothing and interior store in central Copenhagen.
+    </Text>
+  </div>
+  <div class="p-8 bg-[var(--color-secondary-900)] border-2 border-[var(--color-secondary-900)] text-[var(--color-primary-900)]">
+    <h3 class="font-underoverskrift text-xl md:text-2xl text-center mb-4">My Resume</h3>
+    <Text>2021–2023: Bar Manager, Joe & The Juice</Text>
+    <Text>2023–2024: Sales Assistant, Wunderwear (part time)</Text>
+    <Text>2023–2024: Substitute Teacher, Bagsværd School (part time)</Text>
+    <Text>2024–Present: Sales Assistant, Norr (part time)</Text>
+  </div>
+</section>
+
+<!-- SEPARATOR -->
+<div class="h-1 w-full bg-[var(--color-secondary-900)] my-10"></div>
+
+<!-- WHAT I AM LOOKING FOR -->
+<section class="py-12 flex flex-col md:flex-row items-center justify-center gap-8 px-6 sm:px-8 md:px-10">
+  <!-- Billedet -->
+  <Image 
+    src={selfie} 
+    alt="Selfie" 
+    class="relative z-10 w-72 sm:w-96 md:w-[32rem]" 
+  />
+
+  <!-- Tekstkassen -->
+  <div class="max-w-2xl w-full p-8 md:p-12 border-2 border-[var(--color-accent-900)]">
+    <Heading htmlheading="h2" size="medium" font="underoverskrift" class="text-center mb-4 md:hidden">
+      What I am Looking For
+    </Heading>
+    <Text>
+      As I reach the 4th semester of my Multimedia Design studies at EK, I am required to complete a 10-week internship. I am seeking an unpaid position from 19 January to 27 March 2026, with a workload of 37 hours per week. <br><br>
+      I hope to join your team and contribute while gaining valuable experience, and I look forward to the opportunity to further develop my skills in a professional setting.
+    </Text>
+  </div>
+</section>
+
+<!-- SEPARATOR -->
+<div class="h-1 w-full bg-[var(--color-secondary-900)] my-10"></div>
+
+<!-- QUALIFICATIONS -->
+<section class="py-12 px-6 sm:px-8 md:px-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+  <div class="flex flex-col p-6 border-2 border-[var(--color-accent-900)]">
+    <h3 class="font-underoverskrift text-xl md:text-2xl text-center mb-2 min-h-[4rem]">Graphic Design & Visual Communication</h3>
+    <Text>
+      I have hands-on experience creating layouts for digital media, with a strong foundation in typography and design principles. <br><br> I can develop visual identities and brand materials that communicate ideas clearly and consistently. <br><br>My work involves using Figma and Adobe Illustrator to design user interfaces, digital graphics, and marketing assets, ensuring that each project is both visually appealing and functional.
+    </Text>
+  </div>
+
+  <div class="flex flex-col p-6 border-2 border-[var(--color-accent-900)]">
+    <h3 class="font-underoverskrift text-xl md:text-2xl text-center mb-2 min-h-[4rem]">Web & Digital Platforms</h3>
+    <Text>
+      I design responsive layouts using HTML, CSS, and Astro in VS Code, creating digital experiences that are both functional and visually engaging. <br><br> I focus on structuring and styling web pages to ensure usability and visual clarity, while continuously refining my skills in modern web development tools and techniques.
+    </Text>
+  </div>
+
+  <div class="flex flex-col p-6 border-2 border-[var(--color-accent-900)]">
+    <h3 class="font-underoverskrift text-xl md:text-2xl text-center mb-2 min-h-[4rem]">Social Media & Content Creation</h3>
+    <Text>
+      I can create visual content for social media and other digital projects, designing graphics and posts that communicate ideas clearly and effectively. <br><br> I can use tools such as Canva and Premiere Pro to produce visually appealing materials, and I am continuously developing my skills to create content that is both engaging and professional.
+    </Text>
+  </div>
+
+  <div class="flex flex-col p-6 border-2 border-[var(--color-accent-900)]">
+    <h3 class="font-underoverskrift text-xl md:text-2xl text-center mb-2 min-h-[4rem]">Creative Process & Project Work</h3>
+    <Text>
+      I actively contribute to team projects by generating ideas, producing moodboards, and refining designs based on feedback. <br><br> I collaborate effectively in team settings, participate in brainstorming sessions, and iterate on creative solutions to deliver polished, high-quality results. <br><br> This allows me to strengthen both my design skills and my ability to work well with others.
+    </Text>
+  </div>
+</section>
+
+<!-- SEPARATOR -->
+<div class="h-1 w-full bg-[var(--color-secondary-900)] my-10"></div>
+
+
+<!-- WORK + SKILLS -->
+<section class="mb-20 px-6 sm:px-8 md:px-20 flex flex-col md:flex-row gap-8 justify-center items-start">
+
+<!-- Work -->
+<div class="flex-1 flex flex-col w-full md:w-auto">
+  <div class="flex justify-center items-center text-center pt-10 md:pt-18 pb-4 md:pb-6">
+    <Heading htmlheading="h2" size="medium" font="underoverskrift" class="text-center">
+      A Look Into Some Of My Work
+    </Heading>
+  </div>
+  <div class="border-2 border-[var(--color-accent-900)] p-6 md:p-12 flex flex-col items-center gap-3 w-full">
+    <Text><a href="https://instantday-team8.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-black hover:text-[var(--color-secondary-900)] font-bold text-xl md:text-2xl text-center">Instant Day</a></Text>
+    <Text><a href="https://hmt-card-project.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-black hover:text-[var(--color-secondary-900)] font-bold text-xl md:text-2xl text-center">Business Card</a></Text>
+    <Text><a href="https://eksamensprojektfreds.netlify.app/om_freds/" target="_blank" rel="noopener noreferrer" class="text-black hover:text-[var(--color-secondary-900)] font-bold text-xl md:text-2xl text-center">2. Semester Exam Project</a></Text>
+    <Text><a href="https://trolandstudiorecipesite.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-black hover:text-[var(--color-secondary-900)] font-bold text-xl md:text-2xl text-center">Recipe Site</a></Text>
+  </div>
+</div>
+
+<!-- Skills -->
+<div class="flex-1 flex flex-col w-full md:w-auto">
+  <div class="flex justify-center items-center text-center pt-10 md:pt-18 pb-4 md:pb-6">
+    <Heading htmlheading="h2" size="medium" font="underoverskrift" class="text-center">
+      Technical Proficiencies
+    </Heading>
+  </div>
+  <div class="border-2 border-[var(--color-accent-900)] p-4 md:p-12 flex flex-col md:flex-row gap-2 md:gap-8 justify-center text-center w-full">
+    <div class="flex-1 flex flex-col gap-2 items-center">
+      <Text>Figma</Text>
+      <Text>Canva</Text>
+      <Text>VSCode</Text>
+      <Text>GitHub</Text>
+    </div>
+    <div class="flex-1 flex flex-col gap-2 items-center">
+      <Text>Adobe Illustrator</Text>
+      <Text>After Effects</Text>
+      <Text>Lightroom</Text>
+      <Text>Premiere Pro</Text>
+      <Text>Photoshop</Text>
+    </div>
+  </div>
+</div>
+
+
 </MainLayout>

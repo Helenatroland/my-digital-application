@@ -1,0 +1,25 @@
+---
+const {
+  htmlheading = "h2",
+  size = "medium",
+  font = "sans",
+  stylingclasses = "",
+} = Astro.props;
+const Htmlheading = htmlheading;
+
+// Mindre og mere proportionerede størrelser
+const sizeClasses = {
+  large: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl",  
+  medium: "text-xl sm:text-2xl md:text-3xl lg:text-4xl", 
+  small: "text-lg sm:text-xl md:text-2xl lg:text-3xl",   
+};
+
+const fontClasses = {
+  overskrift: "font-overskrift",
+  underoverskrift: "font-underoverskrift",
+};
+---
+
+<Htmlheading class:list={[stylingclasses, sizeClasses[size], fontClasses[font]]}>
+  <slot />
+</Htmlheading>
